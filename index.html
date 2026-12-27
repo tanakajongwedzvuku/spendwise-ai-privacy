@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for the SpendWise AI demonstration application.">
+  <title>Privacy Policy | SpendWise AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span>SpendWise AI<small>Policies &amp; information</small></span></a>
+      <nav class="nav" aria-label="Policy pages">
+        <a href="index.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="data-deletion.html">Data deletion</a>
+      </nav>
+    </div>
+  </header>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">SpendWise AI · Privacy</p>
+      <h1>Privacy Policy</h1>
+      <p>This notice describes how the SpendWise AI demonstration application handles account, budgeting, transaction and optional WhatsApp information.</p>
+      <div class="meta"><span>Effective date: 27 December 2026</span><span>Last updated: 27 December 2026</span></div>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" aria-label="Contents"><h2>On this page</h2><ul>
+      <li><a href="#demo">Demonstration service</a></li><li><a href="#data">Information collected</a></li><li><a href="#use">How information is used</a></li><li><a href="#storage">Storage and security</a></li><li><a href="#sharing">Third parties</a></li><li><a href="#retention">Retention and deletion</a></li><li><a href="#rights">Your choices and rights</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Policy changes</a></li><li><a href="#contact">Contact</a></li>
+    </ul></aside>
+    <article class="content">
+      <div class="callout"><p>SpendWise AI is a software engineering demonstration and educational project. The developer is based in Zimbabwe.</p></div>
+      <section id="demo"><h2>1. Demonstration service</h2><p>SpendWise AI is a software engineering demonstration and educational personal finance tracking application. It is not a bank, payment service, accounting firm, or professional financial adviser. The application records information entered by the user and can provide summaries of those records. It does not connect directly to bank accounts or execute financial transactions. Do not use it as a substitute for verified bank records.</p></section>
+      <section id="data"><h2>2. Information collected</h2>
+        <h3>Account and profile information</h3><p>When you register, the application stores your email address and password credential. The credential is stored as a Django password hash; the application does not store your password in readable form. You may also provide first and last name. Your profile includes a timezone setting (Africa/Harare by default) and USD currency setting.</p>
+        <h3>Financial information</h3><p>The application stores financial transactions you enter in the dashboard or submit through a linked WhatsApp number. Transaction fields include amount, income or expense type, category, date, optional description, source, and creation or update timestamps. Transactions are associated with the authenticated account. The application does not connect to a bank account in the inspected implementation.</p>
+        <h3>Budgets and notifications</h3><p>The application stores monthly overall or category budget amounts, month and year, and a budget alert status. It also stores in-app notification titles, messages, type, creation time and whether each notification has been read. These notifications are displayed in the application; email, push and WhatsApp delivery of budget notifications are not implemented.</p>
+        <h3>WhatsApp linking and message data</h3><p>If you choose to link WhatsApp, the application stores the linked phone number, link status, verification state, link time and last interaction time. It stores a keyed hash of a single-use linking code rather than the code itself, along with code-use and expiry information. Incoming WhatsApp text is processed to link your account, answer supported commands, or prepare a transaction draft. A draft requires your <code>CONFIRM</code> reply before it becomes a saved transaction; <code>CANCEL</code> discards it. The database stores message identifiers, direction, type, processing or delivery status and timestamps, but the inspected WhatsApp message model does not store message text. Message text is handled transiently during processing and is sent to Meta as part of the WhatsApp exchange.</p>
+        <h3>Technical request information</h3><p>Web requests necessarily include technical information such as IP address, browser and request details in transit. The application has security and operational logs, and its WhatsApp webhook code avoids logging message content and sender details. Hosting, proxy or tunnel providers may independently process request metadata as described below and in their own notices.</p>
+      </section>
+      <section id="use"><h2>3. How information is used</h2><ul>
+        <li>To create accounts, authenticate users, maintain profiles, and support password change or recovery.</li>
+        <li>To save, display and calculate summaries from the account's transactions and budgets.</li>
+        <li>To create in-app transaction or budget notifications.</li>
+        <li>When WhatsApp is linked, to associate messages from the linked number with the account, process supported commands, exchange replies, and create confirmed transaction records.</li>
+        <li>To protect the service, prevent abusive linking attempts, diagnose errors and maintain the demonstration.</li>
+      </ul><p>Financial calculations are performed by the Django backend using information in the application. AI-generated financial advice is not part of the current implementation.</p></section>
+      <section id="storage"><h2>4. Storage and security</h2><p>The application runs in a local development environment and uses PostgreSQL to store application records. Database backups are maintained locally. Backup copies may contain information after a deletion request and remain until securely removed through the backup lifecycle. This static policy site is separate from the application database and does not itself collect SpendWise account records.</p><p>The application uses Django password hashing and password validation, authenticated API access, user-scoped data queries, CSRF protections for cookie-based authentication, short-lived access tokens and an HttpOnly refresh cookie. WhatsApp webhook POST requests are checked for Meta signatures, linking codes expire and are stored as keyed hashes, and the application applies throttling to certain authentication and linking actions. These are safeguards, not a guarantee that a system is secure. Use a unique password and do not send sensitive financial information through a demonstration integration.</p><p>Security settings such as HTTPS and secure cookies depend on deployment configuration. No method of transmission or storage can be guaranteed completely secure.</p></section>
+      <section id="sharing"><h2>5. Third-party services</h2>
+        <h3>Meta WhatsApp Cloud API</h3><p>WhatsApp is optional and is configured for Meta's official WhatsApp Cloud API test environment during integration testing. If you link a number, Meta's API carries incoming messages from that number to the application webhook and carries replies from the application back to WhatsApp. Meta processes those communications under Meta's own terms and privacy notices. Meta may receive your phone number, message content and associated delivery information. Your WhatsApp use is also subject to the terms that apply to your account and region. Core dashboard features do not require WhatsApp.</p>
+        <h3>Cloudflare Quick Tunnel</h3><p>Cloudflare Quick Tunnel is used to expose the local WhatsApp webhook during integration testing so Meta can deliver test webhook events over HTTPS. Cloudflare may process connection and request metadata, and webhook traffic passes through its tunnel service. Meta and Cloudflare operate their services under their own terms and privacy notices. This tunnel is for integration testing; the application itself remains in a local development environment.</p>
+        <p>The application does not currently depend on an AI service for financial processing. No receipt-upload feature or Telegram integration is in scope.</p>
+      </section>
+      <section id="retention"><h2>6. Retention and deletion</h2><p>Application records remain in the database while the account and service are in use, unless changed or removed through available features or by a verified request. Transaction deletion in the application is soft deletion: the transaction is marked deleted and an audit event is recorded. It is excluded from ordinary active transaction views and calculations, but this is not the same as immediate physical erasure from the database.</p><p>The application does not provide an automated account deletion feature. To request deletion of your account and associated financial information, follow the manual request steps on the <a href="data-deletion.html">Data Deletion Instructions</a> page. The developer verifies account ownership before processing. Local backup copies may remain until securely removed through the backup lifecycle.</p></section>
+      <section id="rights"><h2>7. Your choices and privacy rights</h2><p>You can manage information available through the application, including updating profile details, editing or soft-deleting transactions, changing your password, and disconnecting WhatsApp. You may also contact the operator to ask what information is held about your account, request correction, or request deletion. Requests are handled manually and account ownership will be checked.</p><p>Depending on where you live, you may have additional rights over your personal information. Contact the operator to make a request or ask a question. We will respond according to the requirements that apply to the operator and your request. No jurisdiction-specific legal status or certification is claimed here.</p></section>
+      <section id="children"><h2>8. Children</h2><p>SpendWise AI is a general demonstration intended for adults managing their own records. It is not designed for children. If you believe a child provided personal information, contact the operator using the details below so the situation can be reviewed.</p></section>
+      <section id="changes"><h2>9. Changes to this policy</h2><p>This policy may be updated when the application or its deployment changes. The effective date above should be updated when a revised policy is published. Material changes should be communicated through an appropriate channel for the demonstration.</p></section>
+      <section id="contact"><h2>10. Contact</h2><p>Developer: Tanaka Bright Jongwedzvuku, based in Zimbabwe. For privacy questions and deletion requests, email <a href="mailto:tanakajongwedzvuku@gmail.com">tanakajongwedzvuku@gmail.com</a>.</p></section>
+    </article>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>SpendWise AI · Demonstration application</span><span><a href="index.html">Privacy</a><a href="terms.html">Terms</a><a href="data-deletion.html">Data deletion</a></span></div></footer>
+</body>
+</html>
